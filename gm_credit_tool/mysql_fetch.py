@@ -79,7 +79,10 @@ def fetch_day(cursor, tables, ids, modules, day):
     cursor.execute(' UNION ALL '.join(parts), one * len(tables))
     best = {}
     for _src, ctry, qty in cursor.fetchall():
-        best[_s(ctry)] = max(best.get(_s(ctry), 0), int(qty))
+        country = _s(ctry)
+        best[country] = max(best.get(country, 0), int(qty))
+        other_count = best.pop('other countries', 0)
+        best['KSA'] = best.get('KSA', 0) + other_count
     return list(best.items())
 
 

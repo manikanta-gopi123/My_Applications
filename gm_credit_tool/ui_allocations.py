@@ -64,7 +64,7 @@ def open_allocations(app):
 
     bar = tk.Frame(b, bg='white')
     bar.pack(anchor='w', pady=(14, 0))
-    for a, col in [('Add', '#2e7d32'), ('Update', W.BLUE), ('Revoke', W.ORANGE), ('Remove', W.RED)]:
+    for a, col in [('Add', '#2e7d32'), ('Remove', W.RED)]:
         W.RoundButton(bar, a, lambda x=a: change(x), col, padx=22, pady=7, font=(W.F, 11, 'bold')).pack(side='left', padx=(0, 8))
     tk.Label(win, text='Change history', font=(W.F, 12, 'bold'), bg=W.BG, fg=W.TXT).pack(anchor='w', padx=24, pady=(14, 0))
     hist.pack(fill='both', expand=True, padx=22, pady=(4, 18))

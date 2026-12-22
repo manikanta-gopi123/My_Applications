@@ -83,7 +83,7 @@ class App:
 
         h = tk.Frame(body, bg=W.BG)
         h.pack(fill='x')
-        label(h, '💳  General Motors Credits Management Application', 18 if c else 22, W.TXT, True).pack(side='left')
+        label(h, 'General Motors Credits Management App', 18 if c else 22, W.TXT, True).pack(side='left')
         self.clock = label(h, '', 10 if c else 11, W.TEAL_D, True, justify='right')
         self.clock.pack(side='right')
         if not c:
@@ -100,7 +100,7 @@ class App:
         cp = 12 if c else 18
         bc = W.RoundCard(top, pad=cp)
         bc.grid(row=0, column=0, sticky='nsew', padx=(0, 10))
-        label(bc.body, '🚙  Select Brand', 14 if c else 15, W.TXT, True).pack(anchor='w', pady=(0, 6))
+        label(bc.body, 'Select Brand', 14 if c else 15, W.TXT, True).pack(anchor='w', pady=(0, 6))
         self.seg_brand = W.Segmented(bc.body, [(S.BRAND_NAME['GM'], 'GM'), (S.BRAND_NAME['CAD'], 'CAD')], self.brand_var,
                                      self.switch, vertical=True, font=(W.F, 11 if c else 12), pady=6 if c else 9)
         self.seg_brand.pack(fill='x')
@@ -112,7 +112,7 @@ class App:
         dc.grid(row=0, column=1, sticky='nsew')
         tr = tk.Frame(dc.body, bg='white')
         tr.pack(fill='x', pady=(0, 6))
-        label(tr, '🗓  Select Date Range', 14 if c else 15, W.TXT, True).pack(side='left')
+        label(tr, 'Select Date Range', 14 if c else 15, W.TXT, True).pack(side='left')
         self.quick = []
         for txt, key in reversed([('Today', 't'), ('7 Days', 7), ('30 Days', 30), ('This Month', 'm')]):
             b = W.RoundButton(tr, txt, lambda k=key: self._quick(k), W.MINT, W.MINT_FG, font=(W.F, 9 if c else 10),
@@ -144,13 +144,13 @@ class App:
         rc.pack(fill='x', pady=(gap, 0))
         rrow = tk.Frame(rc.body, bg='white')
         rrow.pack(fill='x')
-        label(rrow, 'Report Type', 14 if c else 15, W.TXT, True).pack(side='left', padx=(0, 16))
-        self.seg_mode = W.Segmented(rrow, [('📊  Balance report', 'balance'), ('📈  Consumption only', 'range')], self.mode,
+        label(rrow, 'Report View', 14 if c else 15, W.TXT, True).pack(side='left', padx=(0, 16))
+        self.seg_mode = W.Segmented(rrow, [('Credit Balance Report', 'balance'), ('Credit Usage Report', 'range')], self.mode,
                                     self._mode_changed, pady=5 if c else 7, font=(W.F, 10 if c else 11))
         self.seg_mode.pack(side='left')
-        self.btn_rebuild = W.RoundButton(rrow, 'Rebuild all data', self.rebuild, 'white', W.ORANGE, font=(W.F, 10), pady=5 if c else 6, outline=W.ORANGE)
+        self.btn_rebuild = W.RoundButton(rrow, 'Rebuild Usage Data', self.rebuild, 'white', W.ORANGE, font=(W.F, 10), pady=5 if c else 6, outline=W.ORANGE)
         self.btn_rebuild.pack(side='right')
-        self.btn_manage = W.RoundButton(rrow, '⚙  Manage Allocations', self.manage, 'white', W.TEAL_D, font=(W.F, 10), pady=5 if c else 6, outline=W.TEAL)
+        self.btn_manage = W.RoundButton(rrow, 'Manage Credit Allocations', self.manage, 'white', W.TEAL_D, font=(W.F, 10), pady=5 if c else 6, outline=W.TEAL)
         self.btn_manage.pack(side='right', padx=(0, 8))
         self.mode_hint = label(rc.body, '', 9, W.MUTED)
         if not c:
@@ -186,9 +186,9 @@ class App:
         bb = tk.Frame(body, bg=W.BG)
         bb.pack(fill='x')
         bb.columnconfigure((0, 1), weight=1, uniform='b')
-        self.btn_get = W.RoundButton(bb, '⟳   GET CREDITS', self.get, W.TEAL, font=(W.F, 13 if c else 14, 'bold'), pady=9 if c else 14)
+        self.btn_get = W.RoundButton(bb, 'Refresh Credit Usage', self.get, W.TEAL, font=(W.F, 13 if c else 14, 'bold'), pady=9 if c else 14)
         self.btn_get.grid(row=0, column=0, sticky='ew', padx=(0, 8))
-        self.btn_details = W.RoundButton(bb, '▦   VIEW DETAILS', self.details, W.BLUE, font=(W.F, 13 if c else 14, 'bold'), pady=9 if c else 14)
+        self.btn_details = W.RoundButton(bb, 'View Usage Details', self.details, W.BLUE, font=(W.F, 13 if c else 14, 'bold'), pady=9 if c else 14)
         self.btn_details.grid(row=0, column=1, sticky='ew', padx=(8, 0))
 
     # ---------------------------------------------------------------- helpers
@@ -219,9 +219,7 @@ class App:
             if reset:
                 d = hi if w is self.d_to else max(lo, hi.replace(day=1))
             self._set(w, min(max(d, lo), hi))
-        self.hint_brand.config(text=f'Hard-coded consumption is included up to {S.BASELINE_DATE[self.brand]:%d %b %Y}. '
-                                    'New usage is read from MySQL after that date.')
-        self.hint_date.config(text=f'Earliest: {lo:%d %b %Y}  |  Today included (partial)  |  Pick dates from the calendar only')
+        
         self._mode_changed(refresh=False)
 
     # ---------------------------------------------------------------- events
@@ -299,8 +297,8 @@ class App:
         t = R.total_row(snap)
         if snap['kind'] == 'balance':
             alloc, bal = t[-2], t[-1]
-            data = [('ALLOCATED CREDITS', S.fmt(alloc), W.KPI_BLUE), ('CONSUMED CREDITS', S.fmt(alloc - bal), W.KPI_ORANGE),
-                    ('BALANCE CREDITS', S.fmt(bal), W.KPI_RED if bal < 0 else W.KPI_GREEN)]
+            data = [('Total Allocated Credits', S.fmt(alloc), W.KPI_BLUE), ('Total Credits Used', S.fmt(alloc - bal), W.KPI_ORANGE),
+                    ('Available Credit Balance', S.fmt(bal), W.KPI_RED if bal < 0 else W.KPI_GREEN)]
         else:
             days = (snap['end'] - snap['start']).days + 1
             data = [('TOTAL CONSUMPTION', S.fmt(t[-1]), W.KPI_BLUE), ('DAYS SELECTED', str(days), W.KPI_ORANGE),

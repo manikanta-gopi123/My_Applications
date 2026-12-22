@@ -58,17 +58,34 @@ def get_allocation(brand, country):
 
 
 def preview_allocation(brand, country, action, raw):
-    """Validates the request and returns (old, new). Raises ValueError with a clear message."""
+    """Validates allocation changes and returns (old, new)."""
+
     raw = (raw or '').strip().replace(',', '')
-    if action != 'Remove' and not raw.isdigit():
+
+    if not raw.isdigit():
         raise ValueError('Enter a non-negative whole number.')
-    n = int(raw) if raw else 0
+
+    n = int(raw)
+
     if n > 10 ** 12:
         raise ValueError('Amount is too large.')
+
     old = get_allocation(brand, country)
-    new = {'Add': old + n, 'Update': n, 'Revoke': old - n, 'Remove': 0}[action]
+
+    if action == 'Add':
+        new = old + n
+
+    elif action == 'Remove':
+        new = old - n
+
+    else:
+        raise ValueError('Invalid allocation action.')
+
     if new < 0:
-        raise ValueError('Cannot revoke more than the allocated credits.')
+        raise ValueError(
+            'Cannot remove more than the allocated credits.'
+        )
+
     return old, new
 
 
