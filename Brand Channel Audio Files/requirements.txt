@@ -1,0 +1,8 @@
+customtkinter
+tkcalendar
+babel
+mysql-connector-python
+requests
+pytz
+python-dateutil
+pyinstaller

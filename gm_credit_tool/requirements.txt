@@ -1,0 +1,3 @@
+tkcalendar
+mysql-connector-python
+pywin32   # only for the Outlook email fallback (Windows)
