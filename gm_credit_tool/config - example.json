@@ -1,0 +1,23 @@
+{
+  "email_method": "auto",
+  "mysql": {
+    "host": "20.xxx.xx.109",
+    "port": 1234,
+    "user": "DB user",
+    "password": "DB Password",
+    "database": "DB Name"
+  },
+  "smtp": {
+    "host": "smtp.office365.com",
+    "port": 587,
+    "user": "gopi@test.com",
+    "password": "Email Passsword",
+    "from": "gopi@test.com",
+    "starttls": true,
+    "recipients": ["gopi@test.com"]
+  },
+  "clubhouse": {
+    "phone_number_ids": [],
+    "module_types": []
+  }
+}
